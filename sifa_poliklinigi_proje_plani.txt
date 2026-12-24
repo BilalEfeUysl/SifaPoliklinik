@@ -1,0 +1,95 @@
+Şifa Polikliniği Proje Planı
+
+1. Kapsam ve Gereksinim Netleştirme (Gün 1-2)
+- Proje kapsamını sadece verilen gereksinimlerle sınırla: hasta kaydı, randevu, muayene, reçete/rapor, ödeme, sigorta indirimi.
+- Kabul ve kısıtlar dokümanını yaz: 30 dk slot, ödeme türleri (nakit/kredi), alternatif tarih önerim kuralı, sigorta yanıt varsayımları.
+- Fonksiyonel gereksinimleri ID’leyin (FR-01, FR-02...).
+- Çıktı: Gereksinim listesi + varsayımlar belgesi.
+
+2. UML Analiz ve Tasarım Teslimleri (Gün 3-6)
+- Kullanım senaryosu diyagramı + her kritik senaryo için metinsel akış (ana/alternatif).
+- Analiz sınıf diyagramı: Patient, Doctor, Clinic, Appointment, Examination, Payment vb.
+- Tasarım sınıf diyagramı: servis/repository sorumlulukları ve metotları ekle.
+- En az 1 adet olacak şekilde diyagramları tamamla:
+  - Sequence: randevu oluşturma ve/veya ödeme akışı
+  - Activity: uçtan uca hasta süreci
+  - State: Appointment veya Examination yaşam döngüsü
+- Çıktı: Tüm UML seti + kısa açıklamalar.
+
+3. Mimari ve Repo Yapısı (Gün 7)
+- Monorepo veya iki klasörlü yapı oluştur:
+  - backend/ Spring Boot REST API
+  - frontend/ React + Vite
+- Katmanlı backend mimarisini sabitle:
+  - Controller -> Service -> Repository -> Entity
+- Frontend yapı:
+  - pages/, components/, forms/, services/api/, types/
+- Ortak API sözleşmesini (DTO alanları, endpoint isimleri) erken dondurun.
+
+4. Backend Geliştirme Planı (Gün 8-12)
+- Spring Boot başlangıç bağımlılıkları: Web, Validation, Data JPA, PostgreSQL, Lombok, Test.
+- PostgreSQL şema taslağını çıkar (patients, doctors, clinics, appointments, examinations, payments, documents).
+- Önce temel domain/API’leri geliştir:
+  - Hasta kayıt/arama
+  - Randevu uygunluk kontrolü + oluşturma + alternatif tarih
+  - Muayene notu/tedavi + reçete/rapor
+  - Ödeme hesaplama + sigorta indirimi uygulama
+- Sigorta entegrasyonunu başlangıçta mock/fake servis ile simüle et.
+- Global hata yönetimi ve validasyon mesajlarını standartlaştır.
+
+5. Frontend Geliştirme Planı (Gün 10-14, backend ile paralel)
+- React + Vite kurulumundan sonra MUI tema ve layout temelini oluştur.
+- react-hook-form ile form altyapısı:
+  - Hasta kayıt formu
+  - Randevu oluşturma formu
+  - Ödeme formu
+- MUI DataGrid ile liste ekranları:
+  - Hasta listesi
+  - Randevu listesi (filtre/sıralama)
+  - Ödeme geçmişi
+- Sayfalar:
+  - Dashboard
+  - Hasta Yönetimi
+  - Randevu Yönetimi
+  - Muayene
+  - Ödeme
+- API istemci katmanını (axios/fetch wrapper) merkezi tut.
+
+6. Test Stratejisi (Gün 13-15)
+- Backend:
+  - JUnit + Mockito ile servis katmanı birim testleri
+  - Kritik kurallar için test: çakışan randevu, sigorta indirimi, ödeme türü validasyonu
+- Frontend:
+  - Vitest ile en az temel testler (form doğrulama, kritik bileşen render)
+- Ders şartı için kişi başı en az 2 test case ataması yap ve kim yazdı net işaretle.
+- Çıktı: Test kodu + başarılı çalışma ekran görüntüleri.
+
+7. İzlenebilirlik, Dokümantasyon ve Sunum (Gün 16-17)
+- İzlenebilirlik tablosu oluştur:
+  - Gereksinim ID -> Use Case -> Sınıf/Metot -> Test Case
+- Proje planı çıktıları:
+  - Gantt diyagramı
+  - Ekip organizasyon şeması ve görev dağılımı
+  - Risk tablosu (teknik, zaman, entegrasyon)
+  - Fizibilite kısa değerlendirmesi
+- Final raporu tek formatta birleştir, diyagram ve ekran görüntülerini standardize et.
+
+8. Risk ve Önlem Planı
+- API-Frontend uyumsuzluğu -> DTO sözleşmesini erken sabitleyin ve değişiklikleri sürümleyin.
+- Zaman gecikmesi -> önce çekirdek modüller (Hasta/Randevu/Ödeme), sonra kozmetik.
+- PostgreSQL bağlantı sorunları -> .env ve profile bazlı konfigürasyon (dev, test) ayırın.
+- Ekipte frontend yoğunluğu -> MUI template/layout ile başlangıç hızını artırın.
+
+9. Önerilen İş Dağılımı (5 Kişi)
+- Üye 1: Proje planı, Gantt, risk, fizibilite
+- Üye 2: Use-case ve metinsel senaryolar
+- Üye 3: Backend domain + randevu/ödeme servisleri
+- Üye 4: Frontend MUI ekranları + DataGrid/formlar
+- Üye 5: Test liderliği, izlenebilirlik tablosu, rapor entegrasyonu
+
+10. Milestone Bazlı Teslim Kontrol Listesi
+- M1: Gereksinim + UML analiz seti tamam
+- M2: Backend çekirdek endpointleri çalışır
+- M3: Frontend kritik ekranlar API’ye bağlı
+- M4: Testler ve rapor çıktıları tamam
+- M5: Sunum provası ve son kalite kontrol tamam
